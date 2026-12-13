@@ -22,5 +22,11 @@ pip install -r requirements.txt
 python run_backtest.py          # full run (about 25 s after the data is cached)
 python run_backtest.py --fast   # smoke run, few shuffles (results not valid for gates)
 python -m pytest -q tests
-docker build -t four-gate-backtest . && docker run -p 8080:80 four-gate-backtest
+docker build -t four-gate-backtest . && docker run -p 8080:8080 four-gate-backtest
+```
+
+The image listens on 8080 as uid 101. Its pid file, access log, and client/proxy/fastcgi/uwsgi/scgi temp paths are all under `/tmp`. A `--read-only` run needs a writable temp mount:
+
+```
+docker run --read-only --tmpfs /tmp -p 8080:8080 four-gate-backtest
 ```

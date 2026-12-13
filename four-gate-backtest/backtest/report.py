@@ -57,8 +57,7 @@ def build(results_path: str, out_path: str) -> None:
         parts.append(f"<tr class='ph'><td>{e(k)}</td><td><code>{e(json.dumps(v['value']))}</code></td><td>{e(v['note'])}</td></tr>")
     parts.append("</table></div><h2>Open items (UNKNOWN until the owner decides)</h2><div class=\"wrap\"><table><tr><th>Item</th><th>Value</th></tr>")
     for k, v in m["open_items"].items():
-        shown = "owner: project lead" if k == "U12_results_location" else (e(v) if v else "UNKNOWN")
-        parts.append(f"<tr><td>{e(k)}</td><td>{shown}</td></tr>")
+        parts.append(f"<tr><td>{e(k)}</td><td>{e(v) if v else 'UNKNOWN'}</td></tr>")
     parts.append("</table></div><h2>Not testable on free data</h2><ul>")
     for k, v in m["not_testable"].items():
         parts.append(f"<li><b>{e(k)}</b>: {e(v)}</li>")
