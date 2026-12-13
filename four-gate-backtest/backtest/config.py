@@ -57,7 +57,7 @@ OPEN_ITEMS = {
     "U9_point_in_time_holdings": UNKNOWN,
     "U10_paper_options_rule": UNKNOWN,
     "U11_a17_variant": UNKNOWN,
-    "U12_results_location": "owner: project lead",
+    "U12_results_location": "four-gate backtest (paper research)",
     "U13_data_terms_of_use": UNKNOWN,
 }
 

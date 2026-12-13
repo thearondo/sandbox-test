@@ -1,7 +1,7 @@
 """Forward-only paper-options logger (spec section 6).
 
 No historical chains exist on free data, so this only logs going forward.
-The contract-selection rule is UNKNOWN (U10, owner Options Desk Chief): the
+The contract-selection rule is UNKNOWN (U10, the owner): the
 selector is pluggable and defaults to None. With no selector, every row is
 logged with contract fields "UNKNOWN" and reason "selection rule not set".
 Never places, stages or drafts an order. Never writes the ODC ledger.
@@ -20,7 +20,7 @@ MAX_SPREAD_PCT_OF_MID = 10.0
 MIN_OPEN_INTEREST = 1000
 MIN_OPEN_INTEREST_0DTE = 1500
 
-# U10 - all UNKNOWN until Options Desk Chief decides. No defaults.
+# U10 - all UNKNOWN until the owner decides. No defaults.
 CONTRACT_RULE = {
     "structure": cfg.UNKNOWN,          # single leg vs debit spread
     "dte_band": cfg.UNKNOWN,

@@ -131,34 +131,55 @@ def test_placeholders_are_flagged():
         assert cfg.PLACEHOLDER_TAG in note, k
 
 
+def _normalized(text: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKC", text).casefold()
+
+
+def _banned_hits(text: str):
+    import re
+    norm = _normalized(text)
+    words = (
+        "forge", "anchor", "marshal", "sentinel", "tester", "builder", "proto",
+        "coolify", "schwab", "claude", "cursor", "grok",
+    )
+    word_re = re.compile(r"\b(?:" + "|".join(words) + r")\b")
+    phrases = ("fleet/", "sandbox-apps", "edge bot", "edge spec", "options desk chief")
+    found = word_re.findall(norm)
+    found += [p for p in phrases if p in norm]
+    return found
+
+
 def test_public_files_omit_internal_names(tmp_path):
     import pathlib
-    import re
     from backtest.report import build
 
     root = pathlib.Path(__file__).resolve().parents[1]
-    words = ["Forge", "Anchor", "Marshal", "Sentinel", "Tester", "Builder", "Proto", "Claude", "Cursor", "Grok"]
-    word_re = re.compile(r"\b(?:" + "|".join(words) + r")\b")
-    edge_re = re.compile(r"Edge bot|Edge spec")
-    phrases = ("Fleet/", "sandbox-apps")
-
-    def offenders(text):
-        found = [m.group(0) for m in word_re.finditer(text)]
-        found += [m.group(0) for m in edge_re.finditer(text)]
-        found += [p for p in phrases if p in text]
-        return found
-
     for folder in ("site", "results"):
         for path in (root / folder).rglob("*"):
             if not path.is_file():
                 continue
-            found = offenders(path.read_text(encoding="utf-8"))
-            assert not found, (path.relative_to(root), found)
+            found = _banned_hits(path.read_text(encoding="utf-8"))
+            assert not found, (str(path.relative_to(root)), found)
 
     out = tmp_path / "index.html"
     build(str(root / "results" / "results.json"), str(out))
-    found = offenders(out.read_text(encoding="utf-8"))
+    found = _banned_hits(out.read_text(encoding="utf-8"))
     assert not found, ("generated report", found)
+
+
+def test_committed_page_matches_report():
+    import pathlib
+    from backtest.report import build
+
+    root = pathlib.Path(__file__).resolve().parents[1]
+    committed = (root / "site" / "index.html").read_text(encoding="utf-8")
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        out = pathlib.Path(tmp) / "index.html"
+        build(str(root / "results" / "results.json"), str(out))
+        generated = out.read_text(encoding="utf-8")
+    assert generated == committed
 
 
 def test_no_order_or_account_code_paths():

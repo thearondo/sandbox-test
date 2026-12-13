@@ -1,6 +1,6 @@
 # Four-gate backtest (read-only research / paper test - not trade advice)
 
-Approval: Rondo, Anchor chat, Sun Dec 13, 2026, 12:52 PM ET: "A4: Yes, build the 4-gate backtest read-only with options as a paper test".
+Approval: owner approval, Sun Dec 13, 2026, 12:52 PM ET: "A4: Yes, build the 4-gate backtest read-only with options as a paper test".
 Spec: Edge, 4-gate backtest spec, Dec 13, 2026 (Google Doc 1qcgldeHDRQrAex5aDMZPsVSj0O1wOUPtJHpaV9--22Y).
 
 ## What it does
