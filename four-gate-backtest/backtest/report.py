@@ -33,16 +33,7 @@ def build(results_path: str, out_path: str) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Four-gate backtest - read-only research</title>
-<style>
-body{{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f7f7f5;color:#1d1d1f}}
-main{{max-width:1100px;margin:auto;padding:16px}}
-.banner{{background:#7a1f1f;color:#fff;padding:12px 16px;font-weight:700;text-align:center}}
-table{{border-collapse:collapse;width:100%;margin:8px 0 20px;background:#fff;font-size:13px}}
-th,td{{border:1px solid #ddd;padding:5px 7px;text-align:left;vertical-align:top}}
-th{{background:#eee}} .fail{{color:#9b1c1c;font-weight:600}} .meets{{color:#14532d;font-weight:600}} .unk{{color:#8a5a00;font-weight:600}}
-.ph{{background:#fff4d6}} code{{font-size:12px}} h2{{margin-top:28px}} .note{{color:#555;font-size:13px}}
-.wrap{{overflow-x:auto}}
-</style></head><body>
+<link rel="stylesheet" href="styles.css"></head><body>
 <div class="banner">Read-only research / paper test &ndash; not trade advice</div><main>
 <h1>Four-gate backtest: daily stock and ETF signals</h1>
 <p class="note">Run {e(m['run_at_et'])}. Data: {e(m['data_first_session'])} to {e(m['data_last_session'])} (daily). In-sample {e(' to '.join(m['in_sample']))}; walk-forward {e(' to '.join(m['walk_forward']))} ({m['wf_years']} years); hold-out {e(' to '.join(m['holdout']))} untouched. Gates run on an equal-weight basket of {e(', '.join(m['core_basket']))}. {e(m['cost_note'])} {e(m['survivorship_note'])}</p>
@@ -61,13 +52,14 @@ th{{background:#eee}} .fail{{color:#9b1c1c;font-weight:600}} .meets{{color:#1453
                 f"<td>k={g4['k_beat']}/{g4['shuffles']}, p={_f(g4['p_value'],4)}<br><span class='{_cls(g4['status'])}'>{e(g4['status'])}</span></td>"
                 f"<td class='{_cls(v['overall'])}'>{e(v['overall'])}</td></tr>")
     parts.append("</table></div>")
-    parts.append("<h2>Settings that are not approved</h2><table><tr><th>Setting</th><th>Value used</th><th>Note</th></tr>")
+    parts.append("<h2>Settings that are not approved</h2><div class=\"wrap\"><table><tr><th>Setting</th><th>Value used</th><th>Note</th></tr>")
     for k, v in m["placeholders"].items():
         parts.append(f"<tr class='ph'><td>{e(k)}</td><td><code>{e(json.dumps(v['value']))}</code></td><td>{e(v['note'])}</td></tr>")
-    parts.append("</table><h2>Open items (UNKNOWN until the owner decides)</h2><table><tr><th>Item</th><th>Value</th></tr>")
+    parts.append("</table></div><h2>Open items (UNKNOWN until the owner decides)</h2><div class=\"wrap\"><table><tr><th>Item</th><th>Value</th></tr>")
     for k, v in m["open_items"].items():
-        parts.append(f"<tr><td>{e(k)}</td><td>{e(v) if v else 'UNKNOWN'}</td></tr>")
-    parts.append("</table><h2>Not testable on free data</h2><ul>")
+        shown = "owner: project lead" if k == "U12_results_location" else (e(v) if v else "UNKNOWN")
+        parts.append(f"<tr><td>{e(k)}</td><td>{shown}</td></tr>")
+    parts.append("</table></div><h2>Not testable on free data</h2><ul>")
     for k, v in m["not_testable"].items():
         parts.append(f"<li><b>{e(k)}</b>: {e(v)}</li>")
     parts.append("</ul><h2>Universe grading (default settings, before the hold-out)</h2><p class='note'>Rules v2 #8 grading per signal: count graded, % winning at 5 days, % T1 hit, % where the 1.5&times; ATR line broke first. Filters: close &ge; $30 and 20-day average volume &ge; 1,000,000. Leveraged names reported separately and never pooled.</p><div class='wrap'><table><tr><th>Ticker</th><th>Group</th><th>First bar</th>")
@@ -84,12 +76,12 @@ th{{background:#eee}} .fail{{color:#9b1c1c;font-weight:600}} .meets{{color:#1453
                 parts.append(f"<td>{e(u.get('note','0 graded'))}</td>")
         parts.append("</tr>")
     po = R["paper_options"]
-    parts.append(f"</table></div><h2>Paper-options forward log (session {e(po['session'])})</h2><p class='note'>Forward-only. Contract selection rule is UNKNOWN (U10), so contract fields are UNKNOWN. Paper only; nothing here is an order or a trade package.</p><table><tr><th>ID</th><th>Signal</th><th>Ticker</th><th>Direction</th><th>Close</th><th>Selection</th></tr>")
+    parts.append(f"</table></div><h2>Paper-options forward log (session {e(po['session'])})</h2><p class='note'>Forward-only. Contract selection rule is UNKNOWN (U10), so contract fields are UNKNOWN. Paper only; nothing here is an order or a trade package.</p><div class=\"wrap\"><table><tr><th>ID</th><th>Signal</th><th>Ticker</th><th>Direction</th><th>Close</th><th>Selection</th></tr>")
     for r in po["rows"]:
         parts.append(f"<tr><td>{e(r['edge_play_id'])}</td><td>{e(r['signal'])}</td><td>{e(r['ticker'])}</td><td>{e(r['direction'])}</td><td>{e(r['underlying_close'])}</td><td>{e(r['selection_status'])}</td></tr>")
     if not po["rows"]:
         parts.append("<tr><td colspan='6'>No default-setting signals on this session.</td></tr>")
-    parts.append(f"</table><p class='note'>Data source credit: {e(m['data_source'])}. Seed {m['seed']}. Runtime {m['runtime_s']} s.</p></main></body></html>")
+    parts.append(f"</table></div><p class='note'>Data source credit: {e(m['data_source'])}. Seed {m['seed']}. Runtime {m['runtime_s']} s.</p></main></body></html>")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w") as f:
         f.write("".join(parts))
