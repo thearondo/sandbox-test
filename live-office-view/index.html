@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Live office view (Sample demo)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Live office view</h1>
+    <p class="sub">See who is working, what is waiting for the owner, and what is done.</p>
+  </div>
+  <div class="pills" role="group" aria-label="Page status">
+    <span class="pill pill-demo">Sample demo</span>
+    <span class="pill pill-ro">Read-only</span>
+    <button id="toggle" type="button" class="btn" aria-pressed="false">Pause</button>
+  </div>
+</header>
+
+<p class="banner" role="note">Sample demo: every name, count and request on this page is made up for illustration. Nothing here is real activity, and this page only displays data. It cannot approve, send or change anything.</p>
+
+<main>
+  <section class="stage" aria-labelledby="stage-h">
+    <h2 id="stage-h" class="sr">The office</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Office picture, scrolls sideways on small screens">
+      <div id="office" class="office"></div>
+    </div>
+    <p class="legend">
+      <span><i class="dot d-work"></i>Working</span>
+      <span><i class="dot d-wait"></i>Waiting for work</span>
+      <span><i class="dot d-need"></i>Needs you</span>
+      <span><i class="dot d-done"></i>Done</span>
+    </p>
+  </section>
+
+  <section class="cols">
+    <div class="panel" aria-labelledby="desks-h">
+      <h2 id="desks-h">Desks</h2>
+      <ul id="desk-list" class="desk-list"></ul>
+    </div>
+    <div class="panel" aria-labelledby="feed-h">
+      <h2 id="feed-h">Recent activity <small>(sample clock <span id="clock">9:00 AM</span>)</small></h2>
+      <ul id="feed" class="feed" aria-live="polite"></ul>
+      <p class="totals"><strong id="done-count">0</strong> done today (sample) &middot; <strong id="wait-count">0</strong> waiting for the owner (sample)</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Sample demo. Read-only prototype for review. Data comes from one static sample file (data/activity.json) and the page only reads it.</p>
+</footer>
+<noscript><p class="banner">This page needs scripts on to draw the office. It shows sample data only.</p></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>
