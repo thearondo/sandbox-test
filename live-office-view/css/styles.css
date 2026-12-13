@@ -1,0 +1,58 @@
+:root{--teal:#0F5257;--teal-d:#0B3A3E;--teal-l:#1B7A80;--gold:#E8A33D;--paper:#F7F3EC;--ink:#0B3336;--line:#CFC8B8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px 8px;max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:1.6rem;color:var(--teal)}
+h2{margin:0 0 8px;font-size:1.1rem;color:var(--teal)}
+h2 small{font-weight:400;color:#37595c;font-size:.8rem}
+.sub{margin:2px 0 0;color:#37595c}
+.pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.85rem;border:2px solid var(--teal)}
+.pill-demo{background:var(--gold);color:var(--teal-d);border-color:var(--teal-d)}
+.pill-ro{background:#fff;color:var(--teal)}
+.btn{min-height:44px;min-width:88px;padding:8px 16px;border-radius:10px;border:2px solid var(--teal);background:var(--teal);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible,.scroll:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.banner{max-width:1240px;margin:8px auto;padding:10px 20px;background:#fff;border-left:6px solid var(--gold);color:var(--ink);font-size:.95rem}
+main{max-width:1240px;margin:0 auto;padding:0 20px 20px}
+.stage{background:#fff;border:2px solid var(--teal);border-radius:16px;padding:10px;margin-top:8px}
+.scroll{overflow-x:auto;border-radius:10px}
+.office{min-width:880px}
+.office svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:8px 4px 2px;font-size:.9rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--teal)}
+.d-work{background:var(--teal)}.d-wait{background:#E5E0D4}.d-need{background:var(--gold)}.d-done{background:var(--teal-l)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.panel{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.desk-list,.feed{list-style:none;margin:0;padding:0}
+.desk-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EAE5D8}
+.desk-list li:last-child{border-bottom:0}
+.desk-list .role{font-weight:700}
+.desk-list .line{display:block;font-size:.88rem;color:#37595c}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.82rem;font-weight:700;border:2px solid var(--teal);white-space:nowrap}
+.chip.working{background:var(--teal);color:#fff}
+.chip.waiting{background:#E5E0D4;color:#2C4A4D}
+.chip.need{background:var(--gold);color:var(--teal-d)}
+.chip.done{background:var(--teal-l);color:#fff;border-color:var(--teal-l)}
+.feed li{padding:7px 0;border-bottom:1px solid #EAE5D8;font-size:.95rem}
+.feed li:last-child{border-bottom:0}
+.feed time{display:inline-block;min-width:68px;color:#37595c;font-variant-numeric:tabular-nums}
+.totals{margin:10px 0 0;padding-top:8px;border-top:2px solid var(--line)}
+footer{max-width:1240px;margin:0 auto;padding:6px 20px 28px;color:#37595c;font-size:.88rem}
+@media (max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:1.3rem}.top,main,footer{padding-left:12px;padding-right:12px}.banner{padding:10px 12px}}
+/* office svg */
+.person{transform-box:fill-box}
+.working .person{animation:bob 1.4s ease-in-out infinite}
+.working .hand{animation:type .5s ease-in-out infinite alternate}
+.hand + .hand{animation-delay:.25s}
+.mover{transform:translate(var(--tx),var(--ty))}
+.glide{transition:transform .4s ease}
+.need .glow{opacity:1}
+.glow{opacity:0;transition:opacity .3s}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes type{to{transform:translateY(3px)}}
+.sheen{animation:sheen 6s ease-in-out infinite alternate}
+@keyframes sheen{to{opacity:.55}}
+.paused *,.paused .person,.paused .hand{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.working .person,.working .hand,.sheen{animation:none}}

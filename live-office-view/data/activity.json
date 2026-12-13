@@ -1,0 +1,96 @@
+{
+  "_note": "SAMPLE DATA ONLY. Made-up roles, requests and counts for a demo. Not real activity.",
+  "doneToday": 12,
+  "startClock": "9:00 AM",
+  "desks": [
+    {
+      "id": "inbox",
+      "role": "Inbox",
+      "state": "working",
+      "line": "Sorting new messages"
+    },
+    {
+      "id": "scheduler",
+      "role": "Scheduler",
+      "state": "waiting",
+      "line": "Waiting for a request"
+    },
+    {
+      "id": "followup",
+      "role": "Follow-up",
+      "state": "working",
+      "line": "Drafting a reminder"
+    },
+    {
+      "id": "bookkeeper",
+      "role": "Bookkeeper",
+      "state": "waiting",
+      "line": "Waiting for a request"
+    },
+    {
+      "id": "researcher",
+      "role": "Researcher",
+      "state": "working",
+      "line": "Reading a sample report"
+    },
+    {
+      "id": "reviewer",
+      "role": "Reviewer",
+      "state": "waiting",
+      "line": "Waiting for a request"
+    }
+  ],
+  "snapshotQueue": [
+    "Confirm a sample time"
+  ],
+  "snapshotDone": [
+    "Invoice sent",
+    "Visit booked",
+    "Notes filed",
+    "Nudge sent"
+  ],
+  "events": [
+    {
+      "desk": "inbox",
+      "work": "Sorting new messages",
+      "request": "Reply to Sample Client",
+      "verb": "drafted a reply",
+      "done": "Reply sent"
+    },
+    {
+      "desk": "scheduler",
+      "work": "Finding a free time",
+      "request": "Book a sample visit",
+      "verb": "proposed a visit time",
+      "done": "Visit booked"
+    },
+    {
+      "desk": "bookkeeper",
+      "work": "Matching a sample invoice",
+      "request": "Send sample invoice",
+      "verb": "prepared an invoice",
+      "done": "Invoice sent"
+    },
+    {
+      "desk": "followup",
+      "work": "Drafting a reminder",
+      "request": "Remind Sample Client",
+      "verb": "drafted a reminder",
+      "done": "Nudge sent"
+    },
+    {
+      "desk": "researcher",
+      "work": "Reading a sample report",
+      "request": "Share a sample summary",
+      "verb": "summarized a report",
+      "done": "Summary filed"
+    },
+    {
+      "desk": "reviewer",
+      "work": "Checking a draft",
+      "request": "Approve a sample draft",
+      "verb": "checked a draft",
+      "done": "Draft cleared"
+    }
+  ]
+}
