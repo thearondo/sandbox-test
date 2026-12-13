@@ -107,7 +107,7 @@
     el("path", { d: "M" + (cx - 4) + "," + (cy - 10) + " q4,3 8,0", stroke: INK, "stroke-width": 1.6, fill: "none", "stroke-linecap": "round" }, p);
     if (typing) {
       el("circle", { class: "hand", cx: cx - 18, cy: cy + 40, r: 6, fill: skin }, g);
-      el("circle", { class: "hand", cx: cx + 18, cy: cy + 40, r: 6, fill: skin, style: "animation-delay:.25s" }, g);
+      el("circle", { class: "hand", cx: cx + 18, cy: cy + 40, r: 6, fill: skin }, g);
     }
     return g;
   }
@@ -177,13 +177,17 @@
   }
 
   function makeCard(text, x, y) {
-    var g = el("g", {}, cardLayer);
+    var g = el("g", { class: "mover" }, cardLayer);
     el("rect", { x: 0, y: 0, width: 150, height: 28, rx: 7, fill: GOLD, stroke: TEALD, "stroke-width": 1.5 }, g);
     el("text", { x: 9, y: 18.5, fill: TEALD, "font-size": 12, "font-weight": 700 }, g, text);
     place(g, x, y);
     return g;
   }
-  function place(g, x, y) { g.style.transform = "translate(" + (x - 75) + "px," + (y - 14) + "px)"; g._pos = [x, y]; }
+  function place(g, x, y) {
+    g.style.setProperty("--tx", (x - 75) + "px");
+    g.style.setProperty("--ty", (y - 14) + "px");
+    g._pos = [x, y];
+  }
   function fly(g, pts, speed) {
     var lens = [0], tot = 0, i;
     for (i = 1; i < pts.length; i++) { tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); lens.push(tot); }
@@ -200,7 +204,7 @@
   function slotPos(idx) { return [ROOM.x + 95, ROOM.y + 30 + idx * 34]; }
   function relayoutQueue() {
     queue.forEach(function (q, idx) {
-      var p = slotPos(idx); q.card.style.transition = "transform .4s ease"; place(q.card, p[0], p[1]);
+      var p = slotPos(idx); q.card.classList.add("glide"); place(q.card, p[0], p[1]);
     });
   }
   function fillWall(slot, text) {
@@ -219,7 +223,7 @@
       var slot = slotPos(Math.min(queue.length, 2));
       return fly(card, [[sx, sy], [sx, CORR], [DOORX - 10, CORR], [slot[0], slot[1]]], 0.22).then(function () {
         queue.push({ card: card, ev: ev });
-        card.style.transition = "";
+        card.classList.remove("glide");
         setState(ev.desk, "need", "Waiting for the owner");
         feed(d.def.role + " " + ev.verb + " and sent it to the approval room");
         clockMin += 1; counts(); relayoutQueue();

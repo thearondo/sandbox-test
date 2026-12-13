@@ -45,6 +45,9 @@ footer{max-width:1240px;margin:0 auto;padding:6px 20px 28px;color:#37595c;font-s
 .person{transform-box:fill-box}
 .working .person{animation:bob 1.4s ease-in-out infinite}
 .working .hand{animation:type .5s ease-in-out infinite alternate}
+.hand + .hand{animation-delay:.25s}
+.mover{transform:translate(var(--tx),var(--ty))}
+.glide{transition:transform .4s ease}
 .need .glow{opacity:1}
 .glow{opacity:0;transition:opacity .3s}
 @keyframes bob{50%{transform:translateY(-2px)}}
