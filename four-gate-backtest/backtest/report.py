@@ -34,21 +34,22 @@ def build(results_path: str, out_path: str) -> None:
 <meta name="robots" content="noindex,nofollow">
 <title>Four-gate backtest - read-only research</title>
 <link rel="stylesheet" href="styles.css"></head><body>
-<div class="banner">Read-only research / paper test &ndash; not trade advice</div><main>
+<div class="banner">Read-only research / paper test &ndash; not trade advice</div>
+<div class="banner">Hypothetical backtest results, not actual trading. Past performance does not guarantee future results.</div><main>
 <h1>Four-gate backtest: daily stock and ETF signals</h1>
 <p class="note">Run {e(m['run_at_et'])}. Data: {e(m['data_first_session'])} to {e(m['data_last_session'])} (daily). In-sample {e(' to '.join(m['in_sample']))}; walk-forward {e(' to '.join(m['walk_forward']))} ({m['wf_years']} years); hold-out {e(' to '.join(m['holdout']))} untouched. Gates run on an equal-weight basket of {e(', '.join(m['core_basket']))}. {e(m['cost_note'])} {e(m['survivorship_note'])}</p>
 <p class="note">Gate order: Gate 1 (in-sample excellence) &rarr; plateau check &rarr; Gate 2 (in-sample permutation, {m['gate2_shuffles']} shuffles, p&lt;1%) &rarr; Gate 3 (walk-forward) &rarr; Gate 4 (walk-forward permutation, {m['gate4_shuffles']} shuffles, p&lt;{m['gate4_p_bar']}). A gate whose pass bar is not set shows UNKNOWN, never PASS.</p>
 """]
-    parts.append("<h2>Results by signal and gate</h2><div class='wrap'><table><tr><th>Signal</th><th>Variant</th><th>Best in-sample settings</th><th>Gate 1</th><th>Plateau</th><th>Gate 2</th><th>Gate 3</th><th>Gate 4</th><th>Overall</th></tr>")
+    parts.append("<div class=\"banner\">Hypothetical backtest results, not actual trading. Past performance does not guarantee future results.</div><h2>Results by signal and gate</h2><div class='wrap'><table><tr><th>Signal</th><th>Variant</th><th>Best in-sample settings</th><th>Gate 1 hypothetical return</th><th>Plateau</th><th>Gate 2</th><th>Gate 3 hypothetical return</th><th>Gate 4</th><th>Overall</th></tr>")
     for sid, s in R["signals"].items():
         for vn, v in s["variants"].items():
             g1, pl, g2, g3, g4 = v["gate1"], v["plateau"], v["gate2"], v["gate3"], v["gate4"]
             parts.append(
                 f"<tr><td><b>{e(sid)}</b> {e(s['name'])}</td><td>{e(vn.replace('_',' '))}</td><td><code>{e(json.dumps(v['best_params_in_sample']))}</code></td>"
-                f"<td>signals {g1['signals']}, bars in market {g1['bars_in_market']}/{g1['bars']}<br>sum log ret {_f(g1['sum_log_return'],4)} ({_f(g1['total_return_pct'])}%)<br>Sharpe {_f(g1['ann_sharpe'])}, max DD {_f(g1['max_drawdown_log'],4)}<br><span class='{_cls(g1['status'])}'>{e(g1['status'])}</span></td>"
+                f"<td>signals {g1['signals']}, bars in market {g1['bars_in_market']}/{g1['bars']}<br>hypothetical sum log ret {_f(g1['sum_log_return'],4)} (hypothetical {_f(g1['total_return_pct'])}%)<br>Sharpe {_f(g1['ann_sharpe'])}, max DD {_f(g1['max_drawdown_log'],4)}<br><span class='{_cls(g1['status'])}'>{e(g1['status'])}</span></td>"
                 f"<td>grid positive {_f(pl['share_of_grid_positive_pct'],0)}%<br>neighbor median/best {_f(pl['neighbor_median_over_best'])}<br>best on grid edge: {pl['best_on_grid_edge']}<br><span class='unk'>{e(pl['status'])}</span></td>"
                 f"<td>k={g2['k_beat']}/{g2['shuffles']}, p={_f(g2['p_value'],4)}<br><span class='{_cls(g2['status'])}'>{e(g2['status'])}</span></td>"
-                f"<td>{g3['test_windows']} windows, sum log ret {_f(g3['sum_log_return'],4)} ({_f(g3['total_return_pct'])}%)<br>Sharpe {_f(g3['ann_sharpe'])}, max DD {_f(g3['max_drawdown_log'],4)}<br><span class='unk'>{e(g3['status'])}</span></td>"
+                f"<td>{g3['test_windows']} windows, hypothetical sum log ret {_f(g3['sum_log_return'],4)} (hypothetical {_f(g3['total_return_pct'])}%)<br>Sharpe {_f(g3['ann_sharpe'])}, max DD {_f(g3['max_drawdown_log'],4)}<br><span class='unk'>{e(g3['status'])}</span></td>"
                 f"<td>k={g4['k_beat']}/{g4['shuffles']}, p={_f(g4['p_value'],4)}<br><span class='{_cls(g4['status'])}'>{e(g4['status'])}</span></td>"
                 f"<td class='{_cls(v['overall'])}'>{e(v['overall'])}</td></tr>")
     parts.append("</table></div>")
@@ -61,9 +62,9 @@ def build(results_path: str, out_path: str) -> None:
     parts.append("</table></div><h2>Not testable on free data</h2><ul>")
     for k, v in m["not_testable"].items():
         parts.append(f"<li><b>{e(k)}</b>: {e(v)}</li>")
-    parts.append("</ul><h2>Universe grading (default settings, before the hold-out)</h2><p class='note'>Rules v2 #8 grading per signal: count graded, % winning at 5 days, % T1 hit, % where the 1.5&times; ATR line broke first. Filters: close &ge; $30 and 20-day average volume &ge; 1,000,000. Leveraged names reported separately and never pooled.</p><div class='wrap'><table><tr><th>Ticker</th><th>Group</th><th>First bar</th>")
+    parts.append("</ul><h2>Universe grading (default settings, before the hold-out)</h2><p class='note'>Hypothetical backtest results, not actual trading. Past performance does not guarantee future results. Rules v2 #8 grading per signal: count graded, hypothetical % winning at 5 days, % T1 hit, % where the 1.5&times; ATR line broke first. Filters: close &ge; $30 and 20-day average volume &ge; 1,000,000. Leveraged names reported separately and never pooled.</p><div class='wrap'><table><tr><th>Ticker</th><th>Group</th><th>First bar</th>")
     for sid in R["signals"]:
-        parts.append(f"<th>{e(sid)} n / win5% / T1% / line-first%</th>")
+        parts.append(f"<th>{e(sid)} n / hypothetical win5% / T1% / line-first%</th>")
     parts.append("</tr>")
     for u in sorted(R["universe_grading"], key=lambda x: (x.get("group", "z"), x["ticker"])):
         parts.append(f"<tr><td>{e(u['ticker'])}</td><td>{e(u.get('group',''))}</td><td>{e(u.get('first_bar') or '')}{' (short history)' if u.get('short_history') else ''}</td>")

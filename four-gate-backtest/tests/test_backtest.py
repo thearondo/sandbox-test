@@ -182,12 +182,44 @@ def test_committed_page_matches_report():
     assert generated == committed
 
 
+def test_page_states_results_are_hypothetical():
+    import pathlib
+    line = "Hypothetical backtest results, not actual trading. Past performance does not guarantee future results."
+    root = pathlib.Path(__file__).resolve().parents[1]
+    text = (root / "site" / "index.html").read_text(encoding="utf-8")
+    assert line in text
+    assert text.index(line) < text.index("<h2>Results by signal and gate</h2>")
+    assert "hypothetical sum log ret" in text
+    assert "Gate 1 hypothetical return" in text
+    assert "hypothetical win5%" in text
+
+
 def test_no_order_or_account_code_paths():
+    import ast
     import pathlib
     banned = ["place_order", "submit_order", "/accounts", "broker", "api_key", "token"]
-    for p in pathlib.Path("backtest").glob("*.py"):
-        txt = p.read_text().lower()
+    allowed = {
+        "__future__",
+        "html", "json", "os", "itertools", "csv", "dataclasses", "typing",
+        "time", "urllib", "datetime", "sys",
+        "numpy", "pandas",
+    }
+    root = pathlib.Path(__file__).resolve().parents[1] / "backtest"
+    for p in root.rglob("*.py"):
+        txt = p.read_text(encoding="utf-8")
+        low = txt.lower()
         for b in banned:
-            if b == "broker" and "never" in txt:
-                continue
-            assert b not in txt.replace("no broker", ""), (p, b)
+            assert b not in low, (p.name, b)
+        tree = ast.parse(txt, filename=str(p))
+        for node in ast.walk(tree):
+            mods = []
+            if isinstance(node, ast.Import):
+                mods = [a.name.split(".")[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                if node.level and node.level > 0:
+                    continue
+                if not node.module or node.module.split(".")[0] == "backtest":
+                    continue
+                mods = [node.module.split(".")[0]]
+            for mod in mods:
+                assert mod in allowed, (p.name, mod)

@@ -1,0 +1,53 @@
+Docker check 2026-12-15. Local image only. Not pushed. No ports published.
+Image tag: four-gate-backtest:seccheck
+Base pin: nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
+Built image id: sha256:a3e1545d1e5c
+apk upgrade --no-cache busybox busybox-binsh ssl_client zlib
+  busybox 1.37.0-r31 -> 1.37.0-r32
+  busybox-binsh 1.37.0-r31 -> 1.37.0-r32
+  ssl_client 1.37.0-r31 -> 1.37.0-r32
+  zlib 1.3.2-r1 -> 1.4-r0
+
+Run:
+  docker run -d --name fgb-seccheck --network none --read-only --tmpfs /tmp --cap-drop=ALL --security-opt no-new-privileges four-gate-backtest:seccheck
+Container: 02baa9532c23fb908365a504d9985d9211e7eba7d156cbd787515e283cf56b0c
+
+docker exec fgb-seccheck id
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+
+docker exec fgb-seccheck nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+docker top fgb-seccheck -eo user,pid,args
+USER                PID                 COMMAND
+101                 9875                nginx: master process nginx -g daemon off;
+101                 9889                nginx: worker process
+101                 9890                nginx: worker process
+101                 9891                nginx: worker process
+101                 9892                nginx: worker process
+
+docker inspect
+User=101 ReadonlyRootfs=true CapDrop=["ALL"] SecurityOpt=["no-new-privileges"] NetworkMode=none
+
+web root (root-owned, not chowned to 101)
+drwxr-xr-x    1 root     root          4096 Dec 15 11:54 /usr/share/nginx/html
+-rw-r--r--    1 root     root         23137 Dec 15 11:53 /usr/share/nginx/html/index.html
+
+wget -S -O- http://127.0.0.1:8080/  (headers; body omitted)
+  HTTP/1.1 200 OK
+  Server: nginx
+  Content-Type: text/html
+  Content-Length: 23137
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: accelerometer=(), camera=(), display-capture=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+Body starts with the hypothetical line: Hypothetical backtest results, not actual trading. Past performance does not guarantee future results.
+
+trivy image --severity HIGH,CRITICAL (trivy 0.77.0, alpine 3.24.4)
+Target: four-gate-backtest:seccheck
+HIGH: 0
+CRITICAL: 0
